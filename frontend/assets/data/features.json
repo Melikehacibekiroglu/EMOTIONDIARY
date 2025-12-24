@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "title": "Canvas API",
+    "description": "Dinamik grafikler ve çizimlerle verileri görselleştirme.",
+    "isInteractive": true
+  },
+  {
+    "id": 2,
+    "title": "SVG Kullanımı",
+    "description": "Ölçeklenebilir vektör grafikleri ile net ikonlar.",
+    "isInteractive": false
+  },
+  {
+    "id": 3,
+    "title": "Flexbox & Grid",
+    "description": "Modern ve duyarlı (responsive) sayfa düzenleri.",
+    "isInteractive": false
+  },
+  {
+    "id": 4,
+    "title": "Animasyonlar",
+    "description": "CSS geçişleri ve keyframe animasyonları ile akıcı arayüz.",
+    "isInteractive": true
+  },
+  {
+    "id": 5,
+    "title": "JSON Veri",
+    "description": "İçeriğin harici bir JSON dosyasından dinamik yüklenmesi.",
+    "isInteractive": false
+  },
+  {
+    "id": 6,
+    "title": "DOM Manipülasyonu",
+    "description": "JavaScript ile sayfa içeriğinin anlık güncellenmesi.",
+    "isInteractive": true
+  },
+  {
+    "id": 7,
+    "title": "Tema Değiştirme",
+    "description": "CSS değişkenleri ile Aydınlık/Karanlık mod desteği.",
+    "isInteractive": true
+  },
+  {
+    "id": 8,
+    "title": "Modüler JS",
+    "description": "ES Modules (import/export) ile düzenli kod yapısı.",
+    "isInteractive": false
+  }
+]

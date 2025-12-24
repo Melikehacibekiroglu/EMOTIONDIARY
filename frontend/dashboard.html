@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Günlüğüm - EmotionDiary</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./assets/css/styles.css">
+    <link rel="stylesheet" href="./assets/css/ai.css?v=1.0.2">
+    <style>
+        /* Additional inline styles for specific glass effects */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .mood-btn-selected {
+            background-color: #EEF2FF;
+            /* indigo-50 */
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+            border-color: #818CF8;
+            /* indigo-400 */
+        }
+
+        .mood-btn-selected svg {
+            color: #6366F1;
+            /* indigo-500 */
+            filter: drop-shadow(0 2px 4px rgba(99, 102, 241, 0.3));
+        }
+    </style>
+</head>
+
+<body class="min-h-screen pb-12 dashboard-bg text-gray-800 font-['Inter']">
+
+    <!-- Header -->
+    <!-- Header -->
+    <header
+        class="dashboard-header sticky top-0 z-50 transition-all duration-300 border-b border-gray-200 dark:border-white/10 bg-white dark:bg-gray-900/80 backdrop-blur-xl shadow-sm">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative flex items-center justify-between py-2">
+
+                <!-- Left: Mobile Toggle (Only visible on mobile, or keep empty if needed for spacing) -->
+                <div class="flex items-center gap-4 z-20">
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn"
+                        class="md:hidden p-2.5 -ml-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 rounded-xl transition-all active:scale-95"
+                        aria-label="Menüyü Aç">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Center: Logo (Absolute Centered) -->
+                <div class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+                    <a href="dashboard.html" class="flex items-center focus:outline-none">
+                        <img src="./assets/img/logo-yazi.PNG" alt="EmotionDiary" class="w-auto h-20 object-contain">
+                    </a>
+                </div>
+
+                <!-- Right: Actions -->
+                <div class="flex items-center gap-3 z-20">
+
+                    <!-- AI Toggle -->
+                    <button id="ai-toggle-btn"
+                        class="hidden sm:flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-700 hover:to-indigo-600 text-white rounded-full shadow-lg shadow-indigo-500/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-sm font-medium group">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="group-hover:rotate-12 transition-transform">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        AI Asistan
+                    </button>
+                    <!-- Mobile AI Button (Icon only) -->
+                    <button id="ai-toggle-btn-mobile"
+                        class="sm:hidden w-10 h-10 flex items-center justify-center bg-indigo-600 text-white rounded-full shadow-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </button>
+
+                    <div class="h-8 w-px bg-gray-200 dark:bg-white/10 mx-1 hidden sm:block"></div>
+
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle"
+                        class="w-10 h-10 rounded-full flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors focus:outline-none"
+                        aria-label="Tema Değiştir">
+                        <svg class="icon-sun w-5 h-5 transition-transform hover:rotate-90" style="display: none;"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon w-5 h-5 transition-transform hover:-rotate-12"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Profile -->
+                    <div class="relative group hidden sm:block">
+                        <button
+                            class="w-10 h-10 rounded-full p-0.5 ring-2 ring-gray-100 dark:ring-white/10 hover:ring-indigo-200 dark:hover:ring-indigo-900 transition-all">
+                            <img id="profile-avatar"
+                                src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff" alt="Profil"
+                                class="w-full h-full object-cover rounded-full">
+                        </button>
+                    </div>
+
+                    <button id="logout-btn"
+                        class="hidden md:block px-4 py-2 text-sm font-medium text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-full transition-colors ml-2">
+                        Çıkış
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu-overlay"
+        class="fixed inset-0 bg-black/60 z-40 hidden opacity-0 transition-opacity duration-300 md:hidden backdrop-blur-sm"
+        onclick="toggleMobileMenu()"></div>
+
+    <div id="mobile-sidebar"
+        class="fixed top-0 left-0 bottom-0 w-[300px] bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl z-50 transform -translate-x-full transition-transform duration-300 md:hidden shadow-2xl flex flex-col pointer-events-auto border-r border-gray-200/50 dark:border-white/5">
+
+        <!-- Sidebar Header -->
+        <div
+            class="p-6 flex items-center justify-between border-b border-gray-100 dark:border-white/5 bg-gray-50/50 dark:bg-white/5">
+            <div class="flex items-center gap-3">
+                <img src="./assets/img/logo-yazi.PNG" alt="Logo" class="w-auto h-16 object-contain">
+            </div>
+            <button onclick="toggleMobileMenu()"
+                class="p-2 -mr-2 text-gray-500 hover:bg-white dark:hover:bg-white/10 hover:text-gray-900 dark:hover:text-white rounded-full transition-all shadow-sm hover:shadow-md border border-transparent hover:border-gray-100 dark:hover:border-white/10">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Sidebar Nav -->
+        <nav class="flex-1 overflow-y-auto p-4 space-y-2 mt-2">
+            <a href="#"
+                class="group flex items-center gap-3 px-4 py-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold transition-all shadow-sm border border-indigo-100 dark:border-indigo-500/20">
+                <svg class="w-5 h-5 transition-transform group-hover:scale-110" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+                <span class="text-sm">Günlük Girişi</span>
+            </a>
+
+            <a href="#"
+                class="group flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white font-medium transition-all hover:pl-5">
+                <svg class="w-5 h-5 text-gray-400 group-hover:text-indigo-500 transition-colors"
+                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span class="text-sm">Haftalık Rapor</span>
+            </a>
+
+            <a href="#"
+                class="group flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white font-medium transition-all hover:pl-5">
+                <svg class="w-5 h-5 text-gray-400 group-hover:text-indigo-500 transition-colors"
+                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span class="text-sm">Geçmiş Kayıtlar</span>
+            </a>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="p-4 border-t border-gray-100 dark:border-white/5 bg-gray-50/50 dark:bg-white/5">
+            <button id="mobile-logout-btn-sidebar"
+                class="flex items-center justify-center gap-2 w-full px-4 py-3 text-red-600 dark:text-red-400 font-semibold hover:bg-red-50 dark:hover:bg-red-900/10 rounded-xl transition-all border border-transparent hover:border-red-100 dark:hover:border-red-900/30">
+                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Güvenli Çıkış
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('mobile-sidebar');
+            const overlay = document.getElementById('mobile-menu-overlay');
+            const isOpen = !sidebar.classList.contains('-translate-x-full');
+
+            if (isOpen) {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden', 'opacity-0');
+                document.body.style.overflow = '';
+            } else {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('mobile-menu-btn');
+            if (btn) btn.addEventListener('click', toggleMobileMenu);
+
+            // Note: used unique ID for sidebar logout to avoid conflict if needed, 
+            // but for simplicity added listeners to both in case
+            const mobileLogout = document.getElementById('mobile-logout-btn-sidebar');
+            if (mobileLogout) {
+                mobileLogout.addEventListener('click', () => {
+                    localStorage.removeItem('authToken');
+                    window.location.href = 'index.html';
+                });
+            }
+        });
+    </script>
+
+    <div class="container mx-auto px-4 mt-8">
+
+        <!-- Mood Selection Section -->
+        <div class="mb-12 text-center">
+            <h2 class="text-2xl font-['Poppins'] font-semibold text-gray-800 dark:text-white mb-8">Bugün nasıl
+                hissediyorsun?</h2>
+
+            <div class="glass-panel rounded-[2rem] p-8 shadow-lg max-w-5xl mx-auto">
+                <div class="grid grid-cols-4 md:grid-cols-8 gap-4 justify-items-center" id="mood-grid">
+                    <!-- Icons will be generated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Left Column: Entry Form -->
+            <div class="lg:col-span-8">
+                <div class="glass-panel rounded-[2.5rem] p-8 md:p-10 relative overflow-hidden shadow-2xl">
+                    <!-- Decorative Background Blobs -->
+                    <div
+                        class="absolute -top-24 -right-24 w-96 h-96 bg-indigo-200/30 rounded-full blur-3xl pointer-events-none">
+                    </div>
+                    <div
+                        class="absolute -bottom-24 -left-24 w-96 h-96 bg-pink-200/30 rounded-full blur-3xl pointer-events-none">
+                    </div>
+
+                    <form id="entry-form" class="space-y-8 relative z-10">
+                        <input type="hidden" id="mood-input" name="mood" value="1">
+                        <input type="hidden" id="tags" value="">
+
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                            <div>
+                                <h2 class="text-2xl font-bold text-gray-800 font-['Poppins']">Yeni Günlük Girişi</h2>
+                                <p class="text-gray-500 text-sm mt-1">Düşüncelerini serbest bırak...</p>
+                            </div>
+                            <div class="relative">
+                                <input type="date" id="entry-date"
+                                    class="glass-input rounded-xl px-4 py-2 text-sm font-medium text-gray-700 focus:outline-none cursor-pointer shadow-sm">
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div>
+                                <input type="text" id="title" placeholder="Başlık (Örn: Harika bir sabah yürüyüşü)"
+                                    class="w-full glass-input rounded-2xl px-6 py-5 text-lg text-gray-800 placeholder-gray-400 font-medium shadow-sm focus:outline-none">
+                            </div>
+
+                            <div>
+                                <textarea id="note"
+                                    placeholder="Bugün neler oldu? Nasıl hissettin? Detayları buraya yazabilirsin..."
+                                    class="w-full min-h-[300px] glass-input rounded-2xl px-6 py-5 text-gray-700 placeholder-gray-400 shadow-sm resize-none focus:outline-none leading-relaxed"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end pt-4">
+                            <button type="submit"
+                                class="bg-indigo-600 hover:bg-indigo-700 text-white px-12 py-4 rounded-2xl font-semibold shadow-lg shadow-indigo-500/30 transition-all transform hover:scale-[1.02] active:scale-95 flex items-center gap-2">
+                                <span>Kaydet</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                    <polyline points="7 3 7 8 15 8"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Sidebar -->
+            <div class="lg:col-span-4 space-y-8">
+                <!-- Weekly Mood Chart -->
+                <div class="bg-white/60 backdrop-blur-xl rounded-[2rem] p-6 shadow-xl border border-white/40">
+                    <div class="flex items-center justify-between mb-4 px-2">
+                        <h3 class="text-lg font-bold text-gray-800 font-['Poppins']">Haftalık Duygu Durumu</h3>
+                    </div>
+                    <div id="weekly-emotion-wrapper" class="w-full h-[320px] relative">
+                        <canvas id="weeklyEmotionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Entries -->
+                <div
+                    class="bg-white/60 backdrop-blur-xl rounded-[2rem] p-6 shadow-xl border border-white/40 h-[500px] flex flex-col">
+                    <div class="flex items-center justify-between mb-6 px-2">
+                        <h3 class="text-lg font-bold text-gray-800 font-['Poppins']">Son Kayıtlar</h3>
+                        <button
+                            class="text-xs font-medium text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-3 py-1 rounded-full transition-colors">Tümünü
+                            Gör</button>
+                    </div>
+
+                    <div id="recent-entries-list" class="space-y-4 overflow-y-auto pr-2 custom-scrollbar flex-grow">
+                        <!-- Entries will be loaded here -->
+                        <div class="animate-pulse space-y-4">
+                            <div class="h-24 bg-white/50 rounded-2xl"></div>
+                            <div class="h-24 bg-white/50 rounded-2xl"></div>
+                            <div class="h-24 bg-white/50 rounded-2xl"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Theme Script -->
+    <script type="module">
+        import { initThemeToggle } from './assets/js/theme.js';
+        initThemeToggle();
+    </script>
+
+    <script>
+        const API_BASE = 'http://localhost:5073';
+        const token = localStorage.getItem('authToken');
+
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+
+        // Logout
+        // Logout
+        const logoutBtn = document.getElementById('logout-btn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', () => {
+                localStorage.removeItem('authToken');
+                window.location.href = 'index.html';
+            });
+        }
+
+        // Set today's date by default
+        const dateInput = document.getElementById('entry-date');
+        dateInput.valueAsDate = new Date();
+
+        // Mood Configuration with Scores and Categories
+        window.moodsConfig = [
+            // Düşük Enerji / Zorlayıcı (Negative-ish)
+            { id: 11, label: 'Fırtınalı', icon: 'cloud-lightning', score: 1, color: 'text-gray-600', bg: 'bg-gray-100', border: 'border-gray-200', description: 'İçimde fırtınalar kopuyor, çok zorlanıyorum.' },
+            { id: 12, label: 'Üzgün', icon: 'frown', score: 2, color: 'text-blue-600', bg: 'bg-blue-50', border: 'border-blue-200', description: 'Keyfim yok, içim buruk.' },
+            { id: 10, label: 'Melankolik', icon: 'cloud-rain', score: 2, color: 'text-indigo-400', bg: 'bg-indigo-50', border: 'border-indigo-100', description: 'Hüzünlü ve dalgın hissediyorum.' },
+            { id: 9, label: 'Yağmurlu', icon: 'cloud-drizzle', score: 3, color: 'text-slate-500', bg: 'bg-slate-50', border: 'border-slate-200', description: 'Biraz kapalı ve durgun bir gün.' },
+
+            // Nötr / Sakin (Neutral/Calm)
+            { id: 8, label: 'Sakin', icon: 'coffee', score: 5, color: 'text-stone-500', bg: 'bg-stone-50', border: 'border-stone-200', description: 'Her şey yolunda, dingin bir an.' },
+            { id: 6, label: 'Huzurlu', icon: 'sunset', score: 6, color: 'text-teal-600', bg: 'bg-teal-50', border: 'border-teal-200', description: 'İçim huzur dolu, dengedeyim.' },
+            { id: 7, label: 'Rahat', icon: 'smile', score: 6, color: 'text-emerald-600', bg: 'bg-emerald-50', border: 'border-emerald-200', description: 'Gevşemiş ve rahat hissediyorum.' },
+            { id: 5, label: 'Doğal', icon: 'wind', score: 6, color: 'text-green-600', bg: 'bg-green-50', border: 'border-green-200', description: 'Akışına bıraktım, kendim gibiyim.' },
+
+            // Yüksek Enerji / Pozitif (Positive/Active)
+            { id: 4, label: 'Aktif', icon: 'activity', score: 7, color: 'text-lime-600', bg: 'bg-lime-50', border: 'border-lime-200', description: 'Hareketliyim, yerimde duramıyorum.' },
+            { id: 1, label: 'Enerjik', icon: 'zap', score: 8, color: 'text-yellow-600', bg: 'bg-yellow-50', border: 'border-yellow-200', description: 'Enerjim tavan, her şeye hazırım!' },
+            { id: 2, label: 'Güçlü', icon: 'shield', score: 8, color: 'text-orange-600', bg: 'bg-orange-50', border: 'border-orange-200', description: 'Kendimi güçlü ve yenilmez hissediyorum.' },
+            { id: 15, label: 'Sevgi Dolu', icon: 'heart', score: 8, color: 'text-rose-500', bg: 'bg-rose-50', border: 'border-rose-200', description: 'Kalbim sevgiyle taşıyor.' },
+
+            // Çok Yüksek / Harika (Peak)
+            { id: 3, label: 'Heyecanlı', icon: 'sparkles', score: 9, color: 'text-red-600', bg: 'bg-red-50', border: 'border-red-200', description: 'İçim kıpır kıpır, harika bir heyecan var!' },
+            { id: 13, label: 'Mutlu', icon: 'sun', score: 9, color: 'text-amber-500', bg: 'bg-amber-50', border: 'border-amber-200', description: 'Yüzüm gülüyor, çok mutluyum.' },
+            { id: 14, label: 'Harika', icon: 'star', score: 9, color: 'text-violet-600', bg: 'bg-violet-50', border: 'border-violet-200', description: 'Yıldızlar kadar parlak hissediyorum.' },
+            { id: 16, label: 'Kutlama', icon: 'gift', score: 10, color: 'text-pink-600', bg: 'bg-pink-50', border: 'border-pink-200', description: 'Kutlanacak bir şeyler var!' }
+        ];
+
+        // Helper to get SVG by name (Simplified for brevity, using lucide-like paths)
+        function getIconSvg(name) {
+            const icons = {
+                'sparkles': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>`,
+                'cloud-lightning': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"></path><polyline points="13 12 10 17 14 17 11 22"></polyline></svg>`,
+                'frown': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M16 16s-1.5-2-4-2-4 2-4 2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>`,
+                'cloud-rain': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16" y1="13" x2="16" y2="21"></line><line x1="8" y1="13" x2="8" y2="21"></line><line x1="12" y1="15" x2="12" y2="23"></line><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path></svg>`,
+                'cloud-drizzle': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="19" x2="8" y2="21"></line><line x1="8" y1="13" x2="8" y2="15"></line><line x1="16" y1="19" x2="16" y2="21"></line><line x1="16" y1="13" x2="16" y2="15"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="12" y1="15" x2="12" y2="17"></line><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path></svg>`,
+                'coffee': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>`,
+                'sunset': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-10 0"></path><line x1="12" y1="9" x2="12" y2="2"></line><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"></line><line x1="1" y1="18" x2="3" y2="18"></line><line x1="21" y1="18" x2="23" y2="18"></line><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"></line><line x1="23" y1="22" x2="1" y2="22"></line><polyline points="16 5 12 9 8 5"></polyline></svg>`,
+                'smile': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>`,
+                'wind': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path></svg>`,
+                'activity': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>`,
+                'zap': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`,
+                'shield': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>`,
+                'heart': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`,
+                'flame': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-2.246-5.318 6-6.5 1.5 2.5 1.178 5.818-1.196 7.04C14.804 9.54 14.804 11.5 14.804 11.5a3.5 3.5 0 1 1-3.296 4.04c-1.318 1.638-3.5 1.96-3.5 1.96a6 6 0 0 1 0-12h.008"></path></svg>`,
+                'sun': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`,
+                'star': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`,
+                'gift': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>`
+            };
+            return icons[name] || icons['smile'];
+        }
+
+        // Render Mood Grid with Categories
+        function renderMoodGrid() {
+            const grid = document.getElementById('mood-grid');
+            grid.innerHTML = '';
+
+            // Adjust grid columns for better layout (4x4 or flex wrap)
+            // The HTML container has 'grid grid-cols-4 md:grid-cols-8'. Steps of 4 seems good.
+
+            window.moodsConfig.forEach(mood => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                // Base classes
+                let classes = `mood-btn group relative flex flex-col items-center justify-center p-3 rounded-2xl transition-all duration-300 border ${mood.border} bg-white/60 hover:bg-white/90 hover:scale-110 shadow-sm hover:shadow-md`;
+
+                btn.className = classes;
+                btn.dataset.moodId = mood.id;
+                // Store colors in dataset for selection logic
+                btn.dataset.colorClass = mood.color;
+                btn.dataset.bgClass = mood.bg;
+                btn.dataset.borderClass = mood.border;
+
+                btn.onclick = () => selectMood(mood.id);
+
+                btn.innerHTML = `
+                    <div class="w-8 h-8 ${mood.color} opacity-80 group-hover:opacity-100 transition-opacity duration-300 mb-1">
+                        ${getIconSvg(mood.icon)}
+                    </div>
+                    <span class="text-[10px] font-semibold text-gray-500 group-hover:text-gray-800 transition-colors">${mood.label}</span>
+                    
+                    <!-- Score Indicator (Optional, subtle) -->
+                    <div class="absolute top-1 right-2 w-1.5 h-1.5 rounded-full ${mood.score >= 8 ? 'bg-green-400' : (mood.score >= 5 ? 'bg-yellow-400' : 'bg-gray-300')} opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    
+                    <!-- Custom Tooltip (Hover Description) -->
+                    <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-3 w-48 bg-gray-900/90 text-white text-xs p-2 rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none z-50 text-center shadow-xl backdrop-blur-sm translate-y-2 group-hover:translate-y-0">
+                        ${mood.description || ''}
+                        <div class="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-gray-900/90 rotate-45"></div>
+                    </div>
+                `;
+
+                grid.appendChild(btn);
+            });
+        }
+
+        // Select Mood Function (Enhanced Active State)
+        window.selectMood = function (id) {
+            document.getElementById('mood-input').value = id;
+            const config = window.moodsConfig.find(m => m.id === id);
+
+            // Update UI
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                const btnId = parseInt(btn.dataset.moodId);
+
+                // Reset to base "Clean" state
+                // We recreate the base class string to strip any active-only classes
+                btn.className = `mood-btn group relative flex flex-col items-center justify-center w-full h-24 rounded-2xl transition-all duration-300 border border-gray-100 bg-white hover:border-gray-200 hover:bg-gray-50 hover:-translate-y-1 hover:shadow-lg`;
+
+                if (btnId === id && config) {
+                    // APPLY ACTIVE STATE
+                    // 1. Specific background color (light pastel)
+                    // 2. Solid, visible border matching the mood color (but cleaner than ring)
+                    // 3. Shadow for depth
+                    // 4. Text becomes dark and bold
+
+                    // Remove generic hover effects that might conflict
+                    btn.classList.remove('hover:bg-gray-50', 'bg-white', 'border-gray-100', 'hover:border-gray-200');
+
+                    // Add specific active classes
+                    // We use the config's bg (e.g., bg-red-50) and a darker border (e.g., border-red-200 or 300)
+                    // Construct border color class dynamically if needed, or closer match
+                    const activeBorder = config.border.replace('blue-200', 'blue-400').replace('gray-200', 'gray-400') || 'border-indigo-400';
+
+                    // Actually, config.border is usually like 'border-red-200'. Let's us it but add 'border-2'
+                    btn.classList.add(config.bg, 'border-2', config.border.replace('200', '400'), 'shadow-xl', 'scale-105', 'z-10');
+
+                    // Also darken text inside
+                    const span = btn.querySelector('span');
+                    if (span) {
+                        span.classList.remove('text-gray-500');
+                        span.classList.add('text-gray-900', 'font-bold');
+                    }
+                }
+            });
+        }
+
+        function populateForm(entry) {
+            document.getElementById('title').value = entry.title || '';
+            document.getElementById('note').value = entry.note || '';
+            document.getElementById('tags').value = entry.tags ? entry.tags.join(', ') : '';
+
+            if (entry.mood) {
+                selectMood(entry.mood);
+            } else {
+                selectMood(1); // Default
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('title').value = '';
+            document.getElementById('note').value = '';
+            document.getElementById('tags').value = '';
+            selectMood(1);
+        }
+
+        function renderRecentEntries(entries) {
+            const container = document.getElementById('recent-entries-list');
+            container.innerHTML = '';
+
+            if (entries.length === 0) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center h-40 text-gray-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2 opacity-50"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>
+                        <p class="text-sm">Henüz kayıt yok.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            entries.forEach(entry => {
+                const dateObj = new Date(entry.entryDate);
+                const day = dateObj.getDate();
+                const month = dateObj.toLocaleDateString('tr-TR', { month: 'short' });
+
+                const div = document.createElement('div');
+                div.className = 'bg-white/80 backdrop-blur-sm rounded-2xl p-4 shadow-sm hover:shadow-md transition-all cursor-pointer border border-white/60 group flex gap-4 items-start';
+                div.onclick = () => {
+                    dateInput.value = entry.entryDate.split('T')[0];
+                    loadEntryForDate(dateInput.value);
+                };
+
+                const moodConfig = window.moodsConfig.find(m => m.id === entry.mood) || window.moodsConfig.find(m => m.id === 7); // Default to Rahat
+                const moodIcon = getIconSvg(moodConfig ? moodConfig.icon : 'smile');
+
+                div.innerHTML = `
+                    <div class="flex-shrink-0 flex flex-col items-center justify-center w-12 h-12 ${moodConfig.bg} ${moodConfig.color} rounded-xl shadow-inner border ${moodConfig.border}">
+                        <span class="text-lg leading-none font-bold">${day}</span>
+                        <span class="text-[10px] uppercase tracking-wide leading-none mt-0.5">${month}</span>
+                    </div>
+                    <div class="flex-grow min-w-0">
+                        <div class="flex items-center justify-between mb-1">
+                            <h4 class="text-gray-800 font-semibold text-sm truncate group-hover:text-indigo-600 transition-colors">${entry.title || 'Başlıksız'}</h4>
+                            <div class="w-5 h-5 ${moodConfig.color} group-hover:scale-110 transition-transform">
+                                ${moodIcon}
+                            </div>
+                        </div>
+                        <p class="text-gray-500 text-xs line-clamp-2 leading-relaxed">${entry.note || 'Not yok...'}</p>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Load Entry for Date
+        async function loadEntryForDate(date) {
+            try {
+                const response = await fetch(`${API_BASE}/api/entries/date/${date}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) {
+                    const entry = await response.json();
+                    populateForm(entry);
+                } else {
+                    resetForm();
+                }
+            } catch (error) {
+                console.error('Error loading entry:', error);
+                resetForm();
+            }
+        }
+
+        // Load Recent Entries
+        async function loadRecentEntries() {
+            try {
+                // Add timestamp to prevent caching
+                const response = await fetch(`${API_BASE}/api/entries/recent?_t=${Date.now()}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) {
+                    const entries = await response.json();
+                    console.log("Loaded recent entries:", entries.length);
+                    renderRecentEntries(entries);
+                } else {
+                    console.error("Failed to load recent entries:", response.status);
+                }
+            } catch (error) {
+                console.error('Error loading recent entries:', error);
+            }
+        }
+
+        // Load Data
+        async function loadData() {
+            renderMoodGrid(); // Init grid
+            await loadEntryForDate(dateInput.value);
+            await loadRecentEntries();
+        }
+
+        // Handle Date Change
+        dateInput.addEventListener('change', (e) => {
+            loadEntryForDate(e.target.value);
+        });
+
+        // Handle Form Submit
+        document.getElementById('entry-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const mood = document.getElementById('mood-input').value;
+            if (!mood) {
+                alert('Lütfen bir ruh hali seçin!');
+                return;
+            }
+
+            const data = {
+                entryDate: dateInput.value,
+                mood: parseInt(mood),
+                title: document.getElementById('title').value,
+                note: document.getElementById('note').value,
+                tags: document.getElementById('tags').value.split(',').map(t => t.trim()).filter(t => t)
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/api/entries`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    console.log("API Response:", result);
+
+                    // 1. Refresh Recent Entries
+                    await loadRecentEntries();
+
+                    // 2. Refresh Chart
+                    if (window.refreshEmotionChart) {
+                        console.log("Refreshing chart via refreshEmotionChart...");
+                        await window.refreshEmotionChart();
+                    } else if (window.initEmotionChart) {
+                        // Fallback
+                        console.log("Refreshing chart via initEmotionChart (fallback)...");
+                        await window.initEmotionChart();
+                    }
+
+                    // 3. AI Integration Trigger
+                    if (data.note) {
+                        console.log("Starting AI integration for note:", data.note);
+
+                        // Ensure AI Assistant is ready
+                        if (!window.aiAssistant || !document.getElementById('ai-panel')) {
+                            console.log("AI Assistant not ready, initializing...");
+                            if (window.initAI) await window.initAI();
+                        }
+
+                        // Helper function to safely append messages
+                        const safeAppendMessage = (text, isUser) => {
+                            console.log(`Appending ${isUser ? 'User' : 'Bot'} message:`, text);
+
+                            // Try using the window helper first
+                            if (isUser && window.appendUserMessage) {
+                                window.appendUserMessage(text);
+                                return;
+                            }
+                            if (!isUser && window.appendBotMessage) {
+                                window.appendBotMessage(text);
+                                return;
+                            }
+
+                            // Fallback manual append
+                            const area = document.querySelector(".ai-messages");
+                            if (area) {
+                                const div = document.createElement("div");
+                                div.className = isUser ? "ai-bubble user" : "ai-bubble bot";
+                                div.textContent = text;
+
+                                // Force inline styles as fallback
+                                div.style.padding = "0.75rem 1rem";
+                                div.style.borderRadius = "16px";
+                                div.style.marginBottom = "0.5rem";
+                                div.style.maxWidth = "85%";
+                                div.style.wordWrap = "break-word";
+                                if (isUser) {
+                                    div.style.background = "#6366f1";
+                                    div.style.color = "white";
+                                    div.style.alignSelf = "flex-end";
+                                    div.style.marginLeft = "auto";
+                                    div.style.borderBottomRightRadius = "4px";
+                                } else {
+                                    div.style.background = "#8b5cf6";
+                                    div.style.color = "white";
+                                    div.style.alignSelf = "flex-start";
+                                    div.style.marginRight = "auto";
+                                    div.style.borderBottomLeftRadius = "4px";
+                                }
+
+                                area.appendChild(div);
+                                area.scrollTop = area.scrollHeight;
+                            } else {
+                                console.error("Could not find .ai-messages container");
+                            }
+                        };
+
+                        // 1. Open Panel
+                        if (window.openAIPanel) {
+                            window.openAIPanel();
+                        } else {
+                            const p = document.getElementById("ai-panel");
+                            if (p) p.classList.add("open");
+                        }
+
+                        // 2. Append User Message
+                        safeAppendMessage(data.note, true);
+
+                        // 3. Fetch and Append Bot Message
+                        try {
+                            console.log("Fetching AI response...");
+
+                            // Get Mood Details
+                            const moodId = data.mood;
+                            const moodConfig = window.moodsConfig.find(m => m.id === moodId) || {};
+
+                            const aiPayload = {
+                                message: data.note,
+                                title: data.title,
+                                selectedEmoji: moodConfig.label || '',
+                                emojiScore: moodConfig.score || 0,
+                                history: []
+                            };
+
+                            const aiResponse = await fetch(`${API_BASE}/api/aichat/chat`, {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/json",
+                                    "Authorization": `Bearer ${token}`
+                                },
+                                body: JSON.stringify(aiPayload)
+                            }).then(r => r.json());
+
+                            console.log("AI Response received:", aiResponse);
+
+                            if (aiResponse && aiResponse.reply) {
+                                safeAppendMessage(aiResponse.reply, false);
+                            } else {
+                                console.warn("AI Response empty or invalid format");
+                                safeAppendMessage("AI yanıtı alınamadı.", false);
+                            }
+                        } catch (err) {
+                            console.error("AI Fetch Error:", err);
+                            safeAppendMessage("Bir hata oluştu: " + err.message, false);
+                        }
+                    }
+                } else {
+                    const errText = await response.text();
+                    alert('Kaydedilirken bir hata oluştu: ' + errText);
+                }
+            } catch (error) {
+                console.error('Error saving:', error);
+            }
+        });
+
+
+        // Initial Load
+        loadData();
+
+    </script>
+
+    <!-- AI Assistant Integration -->
+    <div id="ai-container"></div>
+    <script type="module" src="./assets/js/ai.js"></script>
+    <script type="module" src="./assets/js/initAI.js"></script>
+    <script type="module">
+        import { initAI } from './assets/js/initAI.js';
+        window.initAI = initAI;
+        initAI();
+    </script>
+
+    <!-- Chart Script -->
+    <script src="./assets/js/emotionChart.js"></script>
+
+    <!-- Main Script (Mobile Menu, Theme, etc.) -->
+    <script type="module" src="./assets/js/main.js"></script>
+
+    <!-- Avatar Update Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var avatar = document.getElementById('profile-avatar');
+            var userName = localStorage.getItem('userName') || 'User';
+            if (avatar) {
+                var url = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(userName) +
+                    '&background=6366f1&color=fff';
+                avatar.src = url;
+            }
+        });
+    </script>
+</body>
+
+</html>

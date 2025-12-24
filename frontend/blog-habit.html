@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Günlük Yazma Alışkanlığı Kazanmak: 21 Gün Kuralı - EmotionDiary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/styles.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            corePlugins: {
+                preflight: false,
+            }
+        }
+    </script>
+    <!-- Modüler JS -->
+    <script type="module" src="./assets/js/main.js"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <img src="./assets/img/logo-yazi.png" alt="EmotionDiary" class="logo-img-text">
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Anasayfa</a>
+                <a href="index.html#weekly-mood">Haftalık</a>
+                <a href="index.html#who-for">Kimler İçin?</a>
+                <a href="index.html#blog">Blog</a>
+                <a href="index.html#how-it-works">Nasıl Çalışır?</a>
+                <a href="index.html#faq">SSS</a>
+            </nav>
+
+            <div class="header-actions">
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="theme-toggle" aria-label="Temayı Değiştir">
+                    <!-- Sun Icon -->
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <!-- Moon Icon -->
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <a href="login.html" class="btn btn-minimal">Giriş Yap</a>
+            </div>
+
+            <!-- Mobile Menu Toggle (Matches Dashboard) -->
+            <button id="mobile-menu-btn"
+                class="md:hidden p-2.5 -mr-2 text-gray-600 dark:text-gray-300 bg-transparent hover:bg-gray-100 dark:hover:bg-white/10 rounded-xl transition-all active:scale-95"
+                aria-label="Menüyü Aç">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu (Unified Design) -->
+    <div id="mobile-menu-overlay"
+        class="fixed inset-0 bg-black/60 z-[2000] hidden opacity-0 transition-opacity duration-300 md:hidden backdrop-blur-sm">
+    </div>
+
+    <div id="mobile-sidebar"
+        class="fixed top-0 right-0 bottom-0 w-[300px] bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl z-[2001] transform translate-x-full transition-transform duration-300 md:hidden shadow-2xl flex flex-col pointer-events-auto border-l border-gray-200/50 dark:border-white/5">
+
+        <!-- Sidebar Header -->
+        <div
+            class="p-6 flex items-center justify-between border-b border-gray-100 dark:border-white/5 bg-gray-50/50 dark:bg-white/5">
+            <div class="flex items-center gap-3">
+                <img src="./assets/img/logo-yazi.PNG" alt="Logo" class="w-auto h-16 object-contain">
+            </div>
+            <button id="mobile-menu-close-btn"
+                class="p-2 -mr-2 text-gray-500 hover:bg-white dark:hover:bg-white/10 hover:text-gray-900 dark:hover:text-white rounded-full transition-all shadow-sm hover:shadow-md border border-transparent hover:border-gray-100 dark:hover:border-white/10">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Sidebar Nav -->
+        <nav class="flex-1 overflow-y-auto p-4 space-y-2 mt-2">
+            <a href="index.html"
+                class="group flex items-center gap-3 px-4 py-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold transition-all shadow-sm border border-indigo-100 dark:border-indigo-500/20">
+                <svg class="w-5 h-5 transition-transform group-hover:scale-110" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span class="text-sm">Anasayfa</span>
+            </a>
+
+            <a href="index.html#weekly-mood"
+                class="group flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white font-medium transition-all hover:pl-5">
+                <svg class="w-5 h-5 text-gray-400 group-hover:text-indigo-500 transition-colors"
+                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span class="text-sm">Haftalık</span>
+            </a>
+
+            <a href="index.html#who-for"
+                class="group flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white font-medium transition-all hover:pl-5">
+                <svg class="w-5 h-5 text-gray-400 group-hover:text-indigo-500 transition-colors"
+                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span class="text-sm">Kimler İçin?</span>
+            </a>
+
+            <a href="index.html#blog"
+                class="group flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white font-medium transition-all hover:pl-5">
+                <svg class="w-5 h-5 text-gray-400 group-hover:text-indigo-500 transition-colors"
+                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+                <span class="text-sm">Blog</span>
+            </a>
+
+            <a href="index.html#how-it-works"
+                class="group flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white font-medium transition-all hover:pl-5">
+                <svg class="w-5 h-5 text-gray-400 group-hover:text-indigo-500 transition-colors"
+                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span class="text-sm">Nasıl Çalışır?</span>
+            </a>
+
+            <a href="index.html#faq"
+                class="group flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white font-medium transition-all hover:pl-5">
+                <svg class="w-5 h-5 text-gray-400 group-hover:text-indigo-500 transition-colors"
+                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span class="text-sm">SSS</span>
+            </a>
+        </nav>
+
+        <!-- Sidebar Footer (Actions) -->
+        <div class="p-4 border-t border-gray-100 dark:border-white/5 bg-gray-50/50 dark:bg-white/5 space-y-3">
+            <button id="mobile-theme-toggle"
+                class="flex items-center justify-center gap-2 w-full px-4 py-3 text-gray-600 dark:text-gray-300 font-medium hover:bg-gray-200 dark:hover:bg-white/5 rounded-xl transition-all border border-gray-200 dark:border-white/10">
+                <svg class="w-5 h-5 icon-moon hidden dark:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <svg class="w-5 h-5 icon-sun block dark:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <span class="theme-text">Karanlık Mod</span>
+            </button>
+
+            <a href="login.html"
+                class="flex items-center justify-center gap-2 w-full px-4 py-3 bg-indigo-600 text-white font-semibold hover:bg-indigo-700 rounded-xl transition-all shadow-lg shadow-indigo-500/30">
+                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                    <polyline points="10 17 15 12 10 7"></polyline>
+                    <line x1="15" y1="12" x2="3" y2="12"></line>
+                </svg>
+                Giriş Yap
+            </a>
+        </div>
+    </div>
+
+    <main class="article-page">
+        <div class="article-hero" style="background-image: url('./assets/img/blog1.png');">
+            <div class="article-shell">
+
+                <header class="article-header" style="margin-bottom: 0;">
+                    <span class="article-tag">ALIŞKANLIK</span>
+                    <h1>Günlük Yazma Alışkanlığı Kazanmak: 21 Gün Kuralı</h1>
+                    <p class="article-intro animate-fade-in delay-100">
+                        Yeni bir alışkanlık kazanmak sandığından daha kolay olabilir. İşte istikrarlı bir günlük tutma
+                        rutini için bilimsel tüyolar.
+                    </p>
+                    <div class="scroll-hint delay-300">
+                        <span>Aşağı Kaydır</span>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M7 13l5 5 5-5M7 6l5 5 5-5" />
+                        </svg>
+                    </div>
+                </header>
+            </div>
+        </div>
+
+        <div class="article-overlap-card">
+            <article class="article-content">
+                <h2>Neden Başlayıp Bırakıyoruz?</h2>
+                <p class="drop-cap">
+                    Hepimiz o anı yaşamışızdır: Büyük bir hevesle aldığımız o güzel defter, ilk birkaç sayfadan sonra
+                    boş kalır. Ya da indirdiğimiz uygulama telefonun arka sayfalarında unutulur. Peki neden? Çünkü
+                    başlangıçta motivasyonla hareket ederiz, ancak motivasyon gelip geçicidir. Kalıcı olan,
+                    disiplin ve alışkanlıktır.
+                </p>
+
+                <h2>Küçük Adımların Gücü (Micro-Habits)</h2>
+                <p>
+                    James Clear, "Atomik Alışkanlıklar" kitabında "İki Dakika Kuralı"ndan bahseder. Yeni bir alışkanlığa
+                    başlarken, onu yapması iki dakikadan kısa sürecek kadar küçültün.
+                </p>
+                <p>
+                    Eğer hedefiniz her gün sayfalarca yazmaksa, beyniniz buna direnebilir. Ancak hedefiniz "sadece bir
+                    cümle yazmak" veya "sadece uygulamayı açıp bir duygu seçmek" ise, bu direnç yok olur.
+                <blockquote>
+                    Başlamak, işin en zor kısmıdır. Bir kez başladığınızda, devamı kendiliğinden gelecektir.
+                </blockquote>
+                </p>
+
+                <h2>Ortamını Düzenle (Tetikleyiciler)</h2>
+                <p>
+                    Alışkanlıklar tetikleyicilere ihtiyaç duyar. Günlük tutmayı mevcut bir rutininize bağlamayı deneyin:
+                </p>
+                <ul>
+                    <li><strong>Kahve içerken:</strong> Sabah kahvemi yudumlarken 2 dakika yazacağım.</li>
+                    <li><strong>Yatmadan önce:</strong> Dişlerimi fırçaladıktan hemen sonra günün duygusunu
+                        seçeceğim.</li>
+                    <li><strong>Serviste/Otobüste:</strong> İşe giderken kulaklığımı takıp 5 dakika kendime
+                        ayıracağım.</li>
+                </ul>
+
+                <h2>Mükemmeliyetçiliği Bırak</h2>
+                <p>
+                    En büyük engelimiz "mükemmel yazma" isteğidir. Edebi bir eser ortaya koymaya çalışmıyorsunuz.
+                    Saçmalayabilirsiniz, cümleleriniz devrik olabilir, imla hataları yapabilirsiniz. Önemli olan
+                    duygularınızı dışa vurmaktır.
+                </p>
+
+                <h3>21 Gün Efsanesi</h3>
+                <p>
+                    Bir alışkanlığın tam olarak oturması kişiden kişiye değişse de (ortalama 66 gün olduğu söylenir),
+                    ilk 21 gün kritik bir eşiktir. Bu süreçte kendinize karşı nazik olun. Bir gün atlarsanız, "zinciri
+                    kırdım" diye üzülme, ertesi gün kaldığın yerden devam et.
+                </p>
+            </article>
+
+            <footer class="article-footer-cta">
+                <h2>O ilk adımı şimdi at.</h2>
+                <p>
+                    Mükemmel anı bekleme. Sadece uygulamayı aç ve tek bir kelimeyle başla. Bugün nasıl hissediyorsun?
+                </p>
+                <a href="index.html#hero" class="btn btn-primary">Şimdi Başla</a>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo-link">
+                        <img src="./assets/img/logo-yazi.png" alt="EmotionDiary" class="footer-logo-text">
+                    </a>
+                    <p class="footer-desc">
+                        Duygularını keşfet, kendini tanı. Her gün birkaç satırla iç dünyana yolculuk yap.
+                    </p>
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Keşfet</h4>
+                        <ul>
+                            <li><a href="index.html#hero">Anasayfa</a></li>
+                            <li><a href="index.html#weekly-mood">Haftalık</a></li>
+                            <li><a href="index.html#who-for">Kimler İçin?</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Kaynaklar</h4>
+                        <ul>
+                            <li><a href="index.html#blog">Blog</a></li>
+                            <li><a href="index.html#how-it-works">Nasıl Çalışır?</a></li>
+                            <li><a href="index.html#faq">SSS</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Yasal</h4>
+                        <ul>
+                            <li><a href="#">Gizlilik Politikası</a></li>
+                            <li><a href="#">Kullanım Şartları</a></li>
+                            <li><a href="#">İletişim</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; 2025 EmotionDiary. Tüm hakları saklıdır.
+                </div>
+                <div class="footer-credit">
+                    Tasarım: <strong>Melike Hacıbekiroğlu</strong>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

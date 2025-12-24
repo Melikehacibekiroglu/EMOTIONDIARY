@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap - EmotionDiary</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+
+<body class="auth-body">
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle absolute top-6 right-6 z-50" aria-label="Temayı Değiştir">
+        <!-- Sun Icon -->
+        <svg class="icon-sun w-6 h-6 text-yellow-400" style="display: none;" fill="none" stroke="currentColor"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+            </path>
+        </svg>
+        <!-- Moon Icon -->
+        <svg class="icon-moon w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+        </svg>
+    </button>
+
+    <div class="auth-card">
+        <a href="index.html" class="auth-logo">
+            <img src="./assets/img/logo-yazi.png" alt="EmotionDiary" class="auth-logo-img-text">
+        </a>
+
+        <h1 class="auth-title">Giriş Yap</h1>
+
+        <!-- Success Alert -->
+        <div id="registration-success" style="display:none"
+            class="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-200 text-sm text-center">
+            Kayıt başarılı! Şimdi e-posta ve şifrenle giriş yapabilirsin.
+        </div>
+
+        <!-- Error Alert -->
+        <div id="error-alert"
+            class="hidden mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-200 text-sm text-center">
+            E-posta veya şifre hatalı. Lütfen tekrar deneyin.
+        </div>
+
+        <form id="login-form" class="auth-form">
+            <input type="email" id="email" required placeholder="E-posta" class="auth-input">
+            <input type="password" id="password" required placeholder="Şifre" class="auth-input">
+
+            <button type="submit" class="auth-btn">
+                Giriş Yap
+            </button>
+        </form>
+
+        <div class="auth-links" style="flex-direction: column; align-items: center; gap: 0.5rem;">
+            <div style="display: flex; gap: 0.5rem;">
+                <span style="color: var(--text-light);">Hesabın yok mu?</span>
+                <a href="register.html" class="auth-link">Kayıt Ol</a>
+            </div>
+            <a href="#" class="auth-link" style="font-size: 0.85rem;">Şifremi Unuttum</a>
+        </div>
+
+        <div class="auth-footer">
+            <div class="auth-footer-icon">🔒</div>
+            <div>Sırlarımız Bizimle Güvende</div>
+            <div style="font-size: 0.7rem; opacity: 0.7;">Verileriniz uçtan uca şifrelenir ve sizden başka kimse
+                okuyamaz.</div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initThemeToggle } from './assets/js/theme.js';
+        initThemeToggle();
+    </script>
+    <script>
+        const API_BASE = 'http://localhost:5073';
+
+        window.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const justRegistered = params.get("registered");
+
+            if (justRegistered === "1") {
+                const successBox = document.getElementById("registration-success");
+                if (successBox) {
+                    successBox.style.display = "block";
+                }
+
+                // Optional: clean up the URL (remove ?registered=1) for a nicer URL after showing the message
+                if (window.history.replaceState) {
+                    const cleanUrl = window.location.pathname;
+                    window.history.replaceState({}, document.title, cleanUrl);
+                }
+            }
+        });
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorAlert = document.getElementById('error-alert');
+
+            errorAlert.classList.add('hidden');
+            errorAlert.textContent = '';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                if (!response.ok) {
+                    let message = 'E-posta veya şifre hatalı. Lütfen tekrar deneyin.';
+                    try {
+                        const errorData = await response.json();
+                        if (errorData && errorData.message) {
+                            message = errorData.message;
+                        }
+                    } catch (_) { }
+                    throw new Error(message);
+                }
+
+                const data = await response.json();
+                if (data && data.token) {
+                    localStorage.setItem('authToken', data.token);
+                    if (data.fullName) localStorage.setItem('userName', data.fullName);
+                    window.location.href = 'dashboard.html';
+                } else {
+                    throw new Error('Giriş başarılı ancak token alınamadı.');
+                }
+
+            } catch (error) {
+                console.error("Login failed:", error);
+                errorAlert.textContent = error.message || 'Sunucuya bağlanırken bir sorun oluştu.';
+                errorAlert.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+
+</html>

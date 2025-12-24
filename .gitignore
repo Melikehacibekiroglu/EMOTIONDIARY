@@ -1,0 +1,47 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
+*.pdb
+*.userprefs
+
+# Build results
+[Bb]in/
+[Oo]bj/
+/src/**/bin/
+/src/**/obj/
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+.antigravity/
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# User specific settings
+appsettings.Local.json
+appsettings.Development.json
+appsettings.Staging.json
+appsettings.Production.json
+appsettings.Test.json
+appsettings.Local.*.json
+appsettings.Local.*.json
+appsettings.json
+
+# Environment Variables
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+

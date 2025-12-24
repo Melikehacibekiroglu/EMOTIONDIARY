@@ -1,0 +1,6 @@
+@EmotionDiary.API_HostAddress = http://localhost:5073
+
+GET {{EmotionDiary.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
